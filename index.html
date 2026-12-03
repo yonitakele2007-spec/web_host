@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CloudHost — Website Hosting Platform</title>
+    <meta
+      name="description"
+      content="Upload your website files and prepare your website for GitHub hosting in just a few steps with CloudHost."
+    />
+    <meta property="og:title" content="CloudHost — Website Hosting Platform" />
+    <meta
+      property="og:description"
+      content="Upload your website files and prepare your website for GitHub hosting in just a few steps."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..600;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="ambient-bg" aria-hidden="true">
+      <div class="ambient-orb ambient-orb-primary"></div>
+      <div class="ambient-orb ambient-orb-secondary"></div>
+      <div class="ambient-grid"></div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#overview" class="brand-link" aria-label="CloudHost Home">
+          <span class="brand-logo" aria-hidden="true">
+            <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient id="cloudhost-logo-grad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#818CF8" />
+                  <stop offset="55%" stop-color="#A855F7" />
+                  <stop offset="100%" stop-color="#38BDF8" />
+                </linearGradient>
+              </defs>
+              <rect x="2" y="2" width="32" height="32" rx="9" fill="url(#cloudhost-logo-grad)" fill-opacity="0.18" stroke="url(#cloudhost-logo-grad)" stroke-width="1.5" />
+              <path
+                d="M12.5 23.5H23.8C26.1 23.5 28 21.7 28 19.4C28 17.3 26.4 15.6 24.4 15.3C23.7 12.5 21.2 10.5 18.2 10.5C14.7 10.5 11.9 13.2 11.8 16.6C9.6 17 8 18.9 8 21.1C8 23.6 10 23.5 12.5 23.5Z"
+                stroke="url(#cloudhost-logo-grad)"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M18 15.5V20.5M18 15.5L15.8 17.7M18 15.5L20.2 17.7"
+                stroke="#F8FAFC"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+          <span class="brand-name">CloudHost</span>
+        </a>
+
+        <nav class="main-nav" aria-label="Primary Navigation">
+          <a href="#overview" class="nav-link">Overview</a>
+          <a href="#uploader" class="nav-link">Uploader</a>
+          <a href="#pricing" class="nav-link">Pricing</a>
+          <a href="#publish" class="nav-link">Publish</a>
+        </nav>
+
+        <div class="header-actions">
+          <button
+            type="button"
+            id="theme-toggle"
+            class="icon-btn"
+            aria-label="Switch to light mode"
+            title="Toggle light and dark theme"
+          >
+            <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+
+          <div class="profile-wrapper">
+            <button
+              type="button"
+              id="profile-btn"
+              class="icon-btn profile-btn"
+              aria-label="User workspace info"
+              aria-expanded="false"
+              aria-controls="profile-popover"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                <circle cx="12" cy="7" r="4"></circle>
+              </svg>
+            </button>
+
+            <div id="profile-popover" class="profile-popover" role="region" aria-label="Workspace Details" hidden>
+              <div class="popover-header">
+                <p class="popover-title">Workspace Session</p>
+                <p class="popover-subtitle">Frontend Hosting Prototype</p>
+              </div>
+              <div class="popover-meta">
+                <span>Local Browser Mode</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>No Account Required</span>
+              </div>
+              <button type="button" id="close-profile-popover" class="popover-close-btn">Dismiss</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <section id="overview" class="hero-section">
+        <div class="container hero-grid">
+          <div class="hero-content">
+            <p class="hero-kicker">
+              <span>Static Site Preparation</span>
+              <span aria-hidden="true">&middot;</span>
+              <span>GitHub Hosting Workflow</span>
+            </p>
+            <h1 class="hero-title">Publish Your Website to the World</h1>
+            <p class="hero-subtitle">
+              Upload your website files and prepare your website for GitHub hosting in just a few steps.
+            </p>
+            <div class="hero-cta-group">
+              <a href="#uploader" class="btn btn-primary">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                </svg>
+                <span>Upload Website Folder</span>
+              </a>
+              <a href="#pricing" class="btn btn-secondary">View Hosting Pricing</a>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-hidden="true">
+            <div class="illustration-stage">
+              <div class="orbit-ring orbit-ring-outer"></div>
+              <div class="orbit-ring orbit-ring-inner"></div>
+
+              <div class="browser-mockup glass-card">
+                <div class="browser-bar">
+                  <div class="browser-controls">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+                  <div class="browser-url">cloudhost.pages / your-site</div>
+                </div>
+                <div class="browser-body">
+                  <div class="code-stack">
+                    <div class="code-node">
+                      <span class="node-icon node-html">&lt;/&gt;</span>
+                      <div class="node-lines">
+                        <span class="line-title">index.html</span>
+                        <span class="line-bar line-bar-wide"></span>
+                      </div>
+                    </div>
+                    <div class="code-node">
+                      <span class="node-icon node-css">#</span>
+                      <div class="node-lines">
+                        <span class="line-title">style.css</span>
+                        <span class="line-bar line-bar-mid"></span>
+                      </div>
+                    </div>
+                    <div class="code-node">
+                      <span class="node-icon node-js">JS</span>
+                      <div class="node-lines">
+                        <span class="line-title">script.js</span>
+                        <span class="line-bar line-bar-short"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cloud-uplink">
+                    <div class="uplink-beam"></div>
+                    <div class="cloud-badge-box">
+                      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"></path>
+                      </svg>
+                      <span>Global Edge</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace-section" aria-label="Website Hosting Workspace">
+        <div class="container workspace-grid">
+          <div id="uploader" class="glass-card panel uploader-panel">
+            <div class="panel-header">
+              <div>
+                <h2 class="panel-title">Website Folder Uploader</h2>
+                <p class="panel-description">
+                  Select a website folder, pick individual assets, or drag and drop files directly below.
+                </p>
+              </div>
+              <button
+                type="button"
+                id="clear-files-btn"
+                class="btn btn-ghost btn-sm"
+                disabled
+              >
+                Clear All
+              </button>
+            </div>
+
+            <div
+              id="dropzone"
+              class="dropzone"
+              tabindex="0"
+              role="button"
+              aria-label="Drop website folder or files here, or use the buttons below to browse"
+            >
+              <input
+                type="file"
+                id="folder-input"
+                webkitdirectory
+                directory
+                multiple
+                hidden
+              />
+              <input
+                type="file"
+                id="files-input"
+                multiple
+                accept=".html,.htm,.css,.js,.mjs,.jsx,.ts,.tsx,.json,.svg,.png,.jpg,.jpeg,.webp,.gif,.ico,.avif,.woff,.woff2,.ttf,.otf,.eot,.txt,.md,.xml,.webmanifest,.map"
+                hidden
+              />
+
+              <div class="dropzone-icon" aria-hidden="true">
+                <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <rect x="4" y="4" width="40" height="40" rx="12" fill="currentColor" fill-opacity="0.1" />
+                  <path
+                    d="M16 32H32.5C35.2614 32 37.5 29.7614 37.5 27C37.5 24.4793 35.6347 22.3946 33.207 22.0507C32.4212 18.5919 29.3278 16 25.625 16C21.3448 16 17.875 19.4698 17.875 23.75C17.875 23.8617 17.8774 23.9729 17.882 24.0835C15.6579 24.4628 14 26.4017 14 28.75C14 30.5449 14.8954 32 16 32Z"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                  <path
+                    d="M24 22V29M24 22L21 25M24 22L27 25"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>
+
+              <p class="dropzone-heading">Drag and drop your website folder or files</p>
+              <p class="dropzone-subtext">
+                HTML &middot; CSS &middot; JavaScript &middot; Images &middot; Fonts &middot; JSON &middot; Assets
+              </p>
+
+              <div class="dropzone-actions">
+                <button type="button" id="select-folder-btn" class="btn btn-primary btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                  </svg>
+                  <span>Select Website Folder</span>
+                </button>
+                <button type="button" id="select-files-btn" class="btn btn-secondary btn-sm">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                    <polyline points="14 2 14 8 20 8"></polyline>
+                    <line x1="12" y1="18" x2="12" y2="12"></line>
+                    <line x1="9" y1="15" x2="15" y2="15"></line>
+                  </svg>
+                  <span>Select Multiple Files</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="upload-progress-wrap" class="upload-progress-wrap" hidden>
+              <div class="upload-progress-meta">
+                <span id="upload-progress-label">Scanning selected files...</span>
+                <span id="upload-progress-percent" class="tabular-nums">0%</span>
+              </div>
+              <div class="progress-track">
+                <div id="upload-progress-fill" class="progress-fill"></div>
+              </div>
+            </div>
+
+            <div class="file-summary-bar">
+              <div class="summary-stat">
+                <span class="summary-label">Uploaded Files</span>
+                <strong id="total-files-count" class="summary-value tabular-nums">0</strong>
+              </div>
+              <div class="summary-divider" aria-hidden="true"></div>
+              <div class="summary-stat">
+                <span class="summary-label">Total Bundle Size</span>
+                <strong id="total-files-size" class="summary-value tabular-nums">0 B</strong>
+              </div>
+            </div>
+
+            <div id="file-list-empty" class="file-list-empty">
+              <p class="empty-title">No website files uploaded yet</p>
+              <p class="empty-subtitle">
+                Choose a project folder or drop your HTML, CSS, JavaScript, and asset files above to begin.
+              </p>
+            </div>
+
+            <ul id="file-list" class="file-list" aria-live="polite" hidden></ul>
+          </div>
+
+          <div class="side-column">
+            <section id="pricing" class="glass-card panel pricing-panel" aria-labelledby="pricing-heading">
+              <div class="pricing-header">
+                <p class="panel-kicker">Website Hosting Package</p>
+                <h2 id="pricing-heading" class="panel-title">Pro Static Hosting</h2>
+              </div>
+
+              <div class="price-display">
+                <div class="price-primary tabular-nums">$277.78 <span class="price-currency">USD</span></div>
+                <div class="price-secondary tabular-nums">
+                  <span>Approx.</span>
+                  <strong>50,000 ETB</strong>
+                </div>
+              </div>
+
+              <p class="price-note">
+                Estimated price in Ethiopian Birr. Actual exchange rates may vary.
+              </p>
+
+              <ul class="pricing-features">
+                <li>
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="20 6 9 17 4 12"></polyline>
+                  </svg>
+                  <span>Send the price in this phone number(+251 933 3174 98) then your site will be public around the Worldspan>
+                </li>
+                
+              </ul>
+            </section>
+
+            <section id="publish" class="glass-card panel publish-panel" aria-labelledby="publish-heading">
+              <div class="publish-header">
+                <h2 id="publish-heading" class="panel-title">Publish Simulation</h2>
+                <span id="publish-counter" class="publish-counter tabular-nums">Publishing progress: 0 / 5</span>
+              </div>
+
+              <div class="publish-progress-block">
+                <div class="publish-step-row">
+                  <span id="publish-step-text" class="publish-step-text">Upload your website files and click Publish Website 5 times</span>
+                  <span id="publish-percent" class="publish-percent tabular-nums">0%</span>
+                </div>
+                <div class="progress-track progress-track-lg" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="publish-progressbar">
+                  <div id="publish-progress-fill" class="progress-fill"></div>
+                </div>
+              </div>
+
+              <ol class="step-checklist" id="step-checklist">
+                <li data-step="1"><span>1. Preparing website files</span><span class="step-pct tabular-nums">20%</span></li>
+                <li data-step="2"><span>2. Checking website structure</span><span class="step-pct tabular-nums">40%</span></li>
+                <li data-step="3"><span>3. Preparing hosting configuration</span><span class="step-pct tabular-nums">60%</span></li>
+                <li data-step="4"><span>4. Finalizing website setup</span><span class="step-pct tabular-nums">80%</span></li>
+                <li data-step="5"><span>5. Completing publishing simulation</span><span class="step-pct tabular-nums">100%</span></li>
+              </ol>
+
+              <div id="publish-warning" class="publish-warning" role="alert" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                  <line x1="12" y1="9" x2="12" y2="13"></line>
+                  <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                </svg>
+                <span>Please upload at least one website file or folder before publishing.</span>
+              </div>
+
+              <div class="publish-actions">
+                <button type="button" id="publish-btn" class="btn btn-publish">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09z"></path>
+                    <path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2z"></path>
+                    <path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"></path>
+                    <path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"></path>
+                  </svg>
+                  <span id="publish-btn-label">Publish Website</span>
+                </button>
+
+                <button type="button" id="reset-btn" class="btn btn-secondary btn-reset">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"></path>
+                    <path d="M3 3v5h5"></path>
+                  </svg>
+                  <span>Reset</span>
+                </button>
+              </div>
+            </section>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p class="footer-brand">CloudHost</p>
+        <p class="footer-note">
+          Frontend demonstration only &middot; Does not connect to GitHub or process real payments
+        </p>
+      </div>
+    </footer>
+
+    <canvas id="confetti-canvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+    <div
+      id="success-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modal-heading"
+      hidden
+    >
+      <div class="modal-card glass-card">
+        <button type="button" id="modal-close-icon" class="modal-close-icon" aria-label="Close modal">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+
+        <div class="success-icon-wrap" aria-hidden="true">
+          <svg class="success-svg" viewBox="0 0 64 64" fill="none">
+            <circle class="success-circle" cx="32" cy="32" r="28" stroke="#22C55E" stroke-width="3" />
+            <path class="success-check" d="M20 33L28 41L45 24" stroke="#22C55E" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <div class="success-indicator">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span>Simulation Completed (5 / 5)</span>
+        </div>
+
+        <h2 id="modal-heading" class="modal-message">
+          your github hosting site it ready the money payment is sent
+        </h2>
+
+        <p id="modal-summary" class="modal-summary"></p>
+
+        <div class="modal-actions">
+          <button type="button" id="modal-close-btn" class="btn btn-primary">Close</button>
+          <button type="button" id="modal-reset-btn" class="btn btn-secondary">Reset Simulation</button>
+        </div>
+      </div>
+    </div>
+
+    <script type="module" src="./script.js"></script>
+  </body>
+</html>
